@@ -81,7 +81,7 @@ public class RobotContainer {
     xboxDrv.povUp().onTrue(superstructure.incrementScorePosition());
     xboxDrv.povDown().onTrue(superstructure.decrementScorePosition());
     xboxDrv.leftBumper().onTrue(superstructure.toggleFrontBack());
-    xboxDrv.a().onTrue(superstructure.armLX());
+    xboxDrv.a().onTrue(Commands.runOnce(() -> superstructure.armLX().schedule()));
     xboxDrv.x().onTrue(superstructure.armStow());
     xboxDrv.b().onTrue(superstructure.armHold());
     xboxDrv.y().onTrue(superstructure.armVertical());

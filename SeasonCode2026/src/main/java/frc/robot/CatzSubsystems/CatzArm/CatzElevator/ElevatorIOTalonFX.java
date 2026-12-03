@@ -16,7 +16,7 @@ public class ElevatorIOTalonFX extends GenericTalonFXIOReal<ElevatorIO.ElevatorI
     public void setMotionMagicSetpoint(double target){
         // Make feedforward depending on angle of pivot
         double feedforward = ElevatorConstants.GRAVITY_FEEDFORWARD * Math.sin(Units.rotationsToRadians(CatzMantaPivot.Instance.getLatencyCompensatedPosition()));
-        System.out.println("feedforward"+feedforward);
+        // System.out.println("feedforward"+feedforward);
         setControl(new MotionMagicVoltage(target).withFeedForward(feedforward));
     }
 }

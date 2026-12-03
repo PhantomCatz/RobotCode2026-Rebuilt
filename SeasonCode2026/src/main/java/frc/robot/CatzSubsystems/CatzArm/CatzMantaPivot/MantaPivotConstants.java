@@ -2,6 +2,7 @@ package frc.robot.CatzSubsystems.CatzArm.CatzMantaPivot;
 
 import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
+import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.MotorAlignmentValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
@@ -100,7 +101,14 @@ public class MantaPivotConstants {
 		FXConfig.Voltage.PeakForwardVoltage = 12.0;
 		FXConfig.Voltage.PeakReverseVoltage = -12.0;
 
-		FXConfig.Feedback.SensorToMechanismRatio = 60/10*46/30*56/18*48/18;
+		FXConfig.Feedback.FeedbackRemoteSensorID = 0;
+		FXConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.RemoteCANcoder;
+
+		// Ratio between the motor rotor and the CANcoder (required for FusedCANcoder)
+		FXConfig.Feedback.RotorToSensorRatio = 60/10*46/30*56/18*48/18;
+
+		// Ratio between the CANcoder and your mechanism units (e.g., CANcoder rotations per inch)
+		FXConfig.Feedback.SensorToMechanismRatio = 1;
 
 		FXConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
 		FXConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
@@ -112,7 +120,7 @@ public class MantaPivotConstants {
 	public static MotorIOTalonFXConfig getIOConfig() {
 		MotorIOTalonFXConfig IOConfig = new MotorIOTalonFXConfig();
 		IOConfig.mainConfig = getFXConfig();
-		IOConfig.mainID = MANTA_PIVOT_DEPLOY_MOTOR_ID;
+		IOConfig.mainID = 11;
 		IOConfig.mainBus = "";
 		IOConfig.followerConfig = getFXConfig()
 				.withSoftwareLimitSwitch(new SoftwareLimitSwitchConfigs()
@@ -120,7 +128,7 @@ public class MantaPivotConstants {
 						.withReverseSoftLimitEnable(false));
 		IOConfig.followerAlignmentValue = new MotorAlignmentValue[] {MotorAlignmentValue.Aligned, MotorAlignmentValue.Opposed, MotorAlignmentValue.Opposed};
 		IOConfig.followerBuses = new String[] {"", ""};
-		IOConfig.followerIDs = new int[] {12,13,14};
+		IOConfig.followerIDs = new int[] {12, 13, 14};
 		return IOConfig;
 	}
 }
