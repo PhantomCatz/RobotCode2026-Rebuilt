@@ -39,6 +39,7 @@ public class AutoRoutineSelector {
         autoSelector.addRoutine("A_Outpost_2_Cycle_Bump", () -> new A_Outpost_2_Cycle_Bump().getRoutine()); //Fact checked 1000%  works
         autoSelector.addRoutine("Swiped", () -> new Swiped().getRoutine());
         autoSelector.addRoutine("DepotSwiped", () -> new DepotSwiped().getRoutine());
+        autoSelector.addRoutine("ErwinsPath", () -> new );
         // autoSelector.addRoutine("Outpost_2_Cycle_Bump_Mg", () -> new Outpost_2_Cycle_Bump_Mg().getRoutine());
 
         // autoSelector.addRoutine("NZ_Hoard_Depot_Bump", () -> new NZ_Hoard_Depot_Bump().getRoutine());
