@@ -18,7 +18,6 @@ import com.ctre.phoenix6.SignalLogger;
 import choreo.auto.AutoFactory;
 import org.wpilib.units.Units;
 import org.wpilib.driverstation.internal.DriverStationBackend;
-import org.wpilib.simulation.RoboRioSim;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;

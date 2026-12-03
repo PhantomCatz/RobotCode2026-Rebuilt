@@ -9,6 +9,9 @@ public class AutoRoutineSelector {
     public static final AutoRoutineSelector Instance = new AutoRoutineSelector();
 
     private AutoChooser autoSelector = new AutoChooser();
+    private AutoChooser autoSelector2 = new AutoChooser();
+    private AutoChooser autoSelector3 = new AutoChooser();
+    private AutoChooser autoSelector4 = new AutoChooser();
 
     private AutoRoutineSelector(){
         // autoSelector.addRoutine("TEST NK", () -> new NewPath().getRoutine());
@@ -39,7 +42,9 @@ public class AutoRoutineSelector {
         autoSelector.addRoutine("A_Outpost_2_Cycle_Bump", () -> new A_Outpost_2_Cycle_Bump().getRoutine()); //Fact checked 1000%  works
         autoSelector.addRoutine("Swiped", () -> new Swiped().getRoutine());
         autoSelector.addRoutine("DepotSwiped", () -> new DepotSwiped().getRoutine());
-        autoSelector.addRoutine("ErwinsPath", () -> new );
+        autoSelector2.addRoutine("ErwinsPath", () -> new ErwinsPath().getRoutine());
+        autoSelector3.addRoutine("HangesPath", () -> new HangesPath().getRoutine());
+        autoSelector4.addRoutine("ArminsPath", () -> new ArminsPath().getRoutine());
         // autoSelector.addRoutine("Outpost_2_Cycle_Bump_Mg", () -> new Outpost_2_Cycle_Bump_Mg().getRoutine());
 
         // autoSelector.addRoutine("NZ_Hoard_Depot_Bump", () -> new NZ_Hoard_Depot_Bump().getRoutine());
@@ -76,7 +81,22 @@ public class AutoRoutineSelector {
         // autoSelector.addRoutine("Half_Hoard_Cycle_Depot", () -> new Half_Hoard_Cycle_Depot().getRoutine());
         // autoSelector.addRoutine("Half_Hoard_Cycle_Outpost", () -> new Half_Hoard_Cycle_Outpost().getRoutine());
 
-        Tunables.publish("Auto Path Selection", autoSelector);
+        Tunables.publish("Auto selector goon", autoSelector);
+        Tunables.publish("Erwin", autoSelector2);
+        Tunables.publish("Hange", autoSelector3);
+        Tunables.publish("armin", autoSelector4);
+
+        // Tunables.publish("gooner selector adam smaher on rebbeca", autoSelector2);
+        // Tunables.publish("gooner selector adam smaher on rebbeca3", autoSelector2);
+        // Tunables.publish("gooner selector adam smaher on rebbeca2", autoSelector2);
+        // Tunables.publish("GoingOut", autoSelector);
+        // Tunables.publish("NewBotTrench", autoSelector);
+        // Tunables.publish("RightIntake", autoSelector);
+        // Tunables.publish("RightShoot", autoSelector);
+        // Tunables.publish("StartTop1", autoSelector);
+        // Tunables.publish("GoingOut", autoSelector);
+        // Tunables.publish("NewBotTrench", autoSelector);
+        // Tunables.publish("RightIntake", autoSelector);
     }
 
     public Command getSelectedCommand(){
