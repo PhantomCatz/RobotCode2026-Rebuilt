@@ -122,8 +122,8 @@ public abstract class GenericTalonFXIOReal<T extends GenericMotorIO.MotorIOInput
 		);
 
 		if(requiresFastUpdate){
-			BaseStatusSignal.setUpdateFrequencyForAll(4.0, allSignals);
-			BaseStatusSignal.setUpdateFrequencyForAll(100.0, internalPositionRotations, velocityRps, leaderTalon.getMotorVoltage());
+			BaseStatusSignal.setUpdateFrequencyForAll(50.0, allSignals);
+			BaseStatusSignal.setUpdateFrequencyForAll(50.0, internalPositionRotations, velocityRps, leaderTalon.getMotorVoltage());
 		}else{
 			BaseStatusSignal.setUpdateFrequencyForAll(50.0, allSignals);
 		}
