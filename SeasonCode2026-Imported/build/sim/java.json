@@ -1,0 +1,23 @@
+[
+  {
+    "type": "java",
+    "name": "SeasonCode2026-Imported (in project SeasonCode2026-Imported)",
+    "extensions": [
+      {
+        "name": "Sim GUI",
+        "libName": "C:\\Users\\2637\\Documents\\GitHub\\RobotCode2026-Rebuilt\\SeasonCode2026-Imported\\build\\jni\\release\\halsim_gui.dll",
+        "defaultEnabled": true
+      },
+      {
+        "name": "Use Real DriverStation",
+        "libName": "C:\\Users\\2637\\Documents\\GitHub\\RobotCode2026-Rebuilt\\SeasonCode2026-Imported\\build\\jni\\release\\halsim_ds_socket.dll",
+        "defaultEnabled": false
+      }
+    ],
+    "environment": {},
+    "libraryDir": "C:\\Users\\2637\\Documents\\GitHub\\RobotCode2026-Rebuilt\\SeasonCode2026-Imported\\build\\jni\\release",
+    "mainClassName": "first.Main",
+    "taskPath": ":run",
+    "debugPort": 5005
+  }
+]

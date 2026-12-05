@@ -56,6 +56,8 @@ public class CatzSuperstructure {
     private final SubsystemVisualizer visualizer;
 
     private ArmState armState = ArmState.STOW;
+    private int nextScoreLevel = 0;
+    private boolean nextIsBack = false;
     private int scoreLevel = 0;
     private boolean isBack = false;
 
@@ -127,9 +129,15 @@ public class CatzSuperstructure {
     }
     public Command armLX() {
         return Commands.defer(() -> {
-            return CatzElevator.Instance.followSetpointCommand(() -> Setpoint.withMotionMagicSetpoint(ElevatorConstants.ELEVATOR_SCORE_SETPOINTS[isBack ? 1 : 0][scoreLevel]))
-            .alongWith(CatzMantaPivot.Instance.setpointCommand(MantaPivotConstants.PIVOT_SCORE_SETPOINTS[isBack ? 1 : 0][scoreLevel]))
-            .beforeStarting(() -> armState = ElevatorConstants.ARM_SCORE_STATES[isBack ? 1 : 0][scoreLevel])
+            return Commands.sequence(
+                Commands.runOnce(() -> scoreLevel = nextScoreLevel),
+                Commands.runOnce(() -> isBack = nextIsBack),
+                Commands.runOnce(() -> armState = ElevatorConstants.ARM_SCORE_STATES[isBack ? 1 : 0][scoreLevel])
+            )
+            .andThen(Commands.parallel(
+                CatzElevator.Instance.followSetpointCommand(() -> Setpoint.withMotionMagicSetpoint(ElevatorConstants.ELEVATOR_SCORE_SETPOINTS[isBack ? 1 : 0][scoreLevel])),
+                CatzMantaPivot.Instance.setpointCommand(() -> MantaPivotConstants.PIVOT_SCORE_SETPOINTS[isBack ? 1 : 0][scoreLevel])
+            ))
             .andThen(() -> System.out.println(armState));
         },
         Set.of(CatzElevator.Instance, CatzMantaPivot.Instance));
@@ -380,21 +388,23 @@ public class CatzSuperstructure {
 
     public Command incrementScorePosition() {
         return Commands.runOnce(() -> {
-            scoreLevel++;
-            scoreLevel %= 4;
+            nextScoreLevel++;
+            nextScoreLevel %= 4;
+            System.out.println("next score level"+nextScoreLevel);
         });
     }
 
     public Command decrementScorePosition() {
         return Commands.runOnce(() -> {
-            scoreLevel += 3;
-            scoreLevel %= 4;
+            nextScoreLevel += 3;
+            nextScoreLevel %= 4;
+            System.out.println("next score level"+nextScoreLevel);
         });
     }
 
     public Command toggleFrontBack() {
         return Commands.runOnce(() -> {
-            isBack = !isBack;
+            nextIsBack = !nextIsBack;
         });
     }
 

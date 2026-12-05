@@ -1,0 +1,9 @@
+[
+  {
+    "type": "java",
+    "name": "wpilibJava",
+    "port": 8349,
+    "target": "10.26.37.2",
+    "project": "SeasonCode2026-Imported"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "NTProvider": {
+    "types": {
+      "/AdvantageKit/RealOutputs/Alerts": "Alerts",
+      "/AdvantageKit/RealOutputs/DriverStation": "Alerts",
+      "/AdvantageKit/RealOutputs/Tunables": "Alerts",
+      "/DriverStation": "DriverStation",
+      "/Tunables/Auto Path Selection": "Selectable",
+      "/Tunables/Auto selector goon": "Selectable",
+      "/Tunables/Auto selector goon2": "Selectable",
+      "/Tunables/Auto selector goon3": "Selectable",
+      "/Tunables/Auto selector goon4": "Selectable",
+      "/Tunables/FakePose": "Selectable",
+      "/Tunables/GoingOut": "Selectable",
+      "/Tunables/NewBotTrench": "Selectable",
+      "/Tunables/RightIntake": "Selectable",
+      "/Tunables/RightShoot": "Selectable",
+      "/Tunables/StartTop1": "Selectable",
+      "/Tunables/depot": "Selectable",
+      "/Tunables/dfg": "Selectable",
+      "/Tunables/gooner selector adam smaher on rebbeca": "Selectable",
+      "/Tunables/gooner selector adam smaher on rebbeca2": "Selectable",
+      "/Tunables/gooner selector adam smaher on rebbeca3": "Selectable",
+      "/Tunables/yeager": "Selectable"
+    }
+  },
+  "NetworkTables Info": {
+    "visible": true
+  }
+}

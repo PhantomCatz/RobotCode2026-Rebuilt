@@ -57,7 +57,7 @@ public class ElevatorConstants {
 	public static final ArmState[] ARM_ALGAE_STATES = {ArmState.ALGAE_FRONT, ArmState.ALGAE_BACK};
 
     public static final Gains gains = switch (CatzConstants.getRobotType()) {
-		case SN_MANTA -> new Gains(0.0, 0, 0.0, 0.0, 0.0, 0, 0.0);
+		case SN_MANTA -> new Gains(10.0, 0, 0.0, 0.0, 0.0, 0, 0.0);
 		default -> new Gains(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
     };
 
@@ -72,7 +72,7 @@ public class ElevatorConstants {
 	private static final int ELEVATOR_MOTOR_ID = 30;
 
 	public static final Angle ELEVATOR_THRESHOLD = Units.Degrees.of(2.0);
-	public static final double GRAVITY_FEEDFORWARD = 0.28001;
+	public static final double GRAVITY_FEEDFORWARD = 0.26;
 
 	public static final LoggedTunableNumber gravityFF = new LoggedTunableNumber("Elevator/gravityFF", GRAVITY_FEEDFORWARD);
 

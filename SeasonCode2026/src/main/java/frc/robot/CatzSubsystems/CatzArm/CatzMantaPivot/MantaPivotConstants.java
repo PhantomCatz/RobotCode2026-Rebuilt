@@ -1,5 +1,6 @@
 package frc.robot.CatzSubsystems.CatzArm.CatzMantaPivot;
 
+import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.SoftwareLimitSwitchConfigs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
@@ -57,8 +58,10 @@ public class MantaPivotConstants {
 	public static final Setpoint[][] PIVOT_SCORE_SETPOINTS = {{L1_FRONT, L2_FRONT, L3_FRONT, L4_FRONT}, {L1_BACK, L2_BACK, L3_BACK, L4_BACK}};
 	public static final Setpoint[] PIVOT_ALGAE_SETPOINTS = {ALGAE_FRONT, ALGAE_BACK};
 
+	public static final double ENCODER_OFFSET = 0.518799;
+
     public static final Gains gains = switch (CatzConstants.getRobotType()) {
-        case SN_MANTA -> new Gains(50.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0);
+        case SN_MANTA -> new Gains(25.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2);
 		default -> new Gains(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
     };
 
@@ -130,5 +133,12 @@ public class MantaPivotConstants {
 		IOConfig.followerBuses = new String[] {"", ""};
 		IOConfig.followerIDs = new int[] {12, 13, 14};
 		return IOConfig;
+	}
+
+	public static CANcoderConfiguration getEncoderConfig() {
+		CANcoderConfiguration encoderConfig = new CANcoderConfiguration();
+        encoderConfig.MagnetSensor.MagnetOffset = -ENCODER_OFFSET;
+        encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 1.0;
+		return encoderConfig;
 	}
 }

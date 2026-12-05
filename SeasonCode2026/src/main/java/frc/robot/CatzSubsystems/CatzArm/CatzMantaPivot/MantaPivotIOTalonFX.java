@@ -3,6 +3,7 @@ package frc.robot.CatzSubsystems.CatzArm.CatzMantaPivot;
 
 import com.ctre.phoenix6.BaseStatusSignal;
 import com.ctre.phoenix6.CANBus;
+import com.ctre.phoenix6.StatusCode;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.CANcoder;
 
@@ -11,12 +12,17 @@ import frc.robot.CatzAbstractions.io.GenericTalonFXIOReal;
 public class MantaPivotIOTalonFX extends GenericTalonFXIOReal<MantaPivotIO.MantaPivotIOInputs> implements MantaPivotIO{
 
     private final CANcoder encoder;
+
     private final boolean[] connectedBuffer;
 
     public MantaPivotIOTalonFX(MotorIOTalonFXConfig config){
         super(config, true);
-        encoder = new CANcoder(0, new CANBus("*"));
-        encoder.setPosition(0.0);
+        encoder = new CANcoder(0, new CANBus("rio"));
+        encoder.getConfigurator().apply(MantaPivotConstants.getEncoderConfig());
+        StatusCode status = encoder.getConfigurator().apply(MantaPivotConstants.getEncoderConfig());
+        if (!status.isOK()) {
+            System.out.println("FAILED TO CONFIGURE CANCODER: " + status.toString());
+        }
         connectedBuffer = (followerTalons != null) ? new boolean[followerTalons.length] : new boolean[0];
     }
 

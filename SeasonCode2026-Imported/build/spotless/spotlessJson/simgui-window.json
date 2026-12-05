@@ -1,0 +1,70 @@
+{
+  "Docking": {
+    "Data": []
+  },
+  "MainWindow": {
+    "GLOBAL": {
+      "font": "Proggy Dotted",
+      "fps": "120",
+      "height": "720",
+      "maximized": "0",
+      "style": "0",
+      "userScaling": "100",
+      "width": "1280",
+      "xpos": "320",
+      "ypos": "150"
+    }
+  },
+  "Table": {
+    "0xED901DC8,2": {
+      "RefScale": "13"
+    }
+  },
+  "Window": {
+    "DS": {
+      "Collapsed": "0",
+      "Pos": "5,540",
+      "Size": "176,167"
+    },
+    "Debug##Default": {
+      "Collapsed": "0",
+      "Pos": "60,60",
+      "Size": "400,400"
+    },
+    "Display": {
+      "Collapsed": "0",
+      "Pos": "250,20",
+      "Size": "650,320"
+    },
+    "Joysticks": {
+      "Collapsed": "0",
+      "Pos": "250,465",
+      "Size": "796,74"
+    },
+    "NetworkTables": {
+      "Collapsed": "0",
+      "Pos": "250,277",
+      "Size": "750,185"
+    },
+    "NetworkTables Info": {
+      "Collapsed": "0",
+      "Pos": "250,130",
+      "Size": "750,145"
+    },
+    "Other Devices": {
+      "Collapsed": "0",
+      "Pos": "1025,20",
+      "Size": "250,695"
+    },
+    "Robot State": {
+      "Collapsed": "0",
+      "Pos": "5,20",
+      "Size": "300,156"
+    },
+    "Timing": {
+      "Collapsed": "0",
+      "Pos": "5,150",
+      "Size": "329,154"
+    }
+  }
+}
