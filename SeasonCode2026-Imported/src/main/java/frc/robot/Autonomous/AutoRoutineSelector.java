@@ -1,19 +1,37 @@
 package frc.robot.Autonomous;
 
-import choreo.auto.AutoChooser;
-import org.wpilib.tunable.Tunables;
+import java.util.ArrayList;
+import java.util.function.Supplier;
+
 import org.wpilib.command2.Command;
-import frc.robot.Autonomous.routines.*;
+import org.wpilib.command2.Commands;
+import org.wpilib.tunable.Tunables;
+
+import choreo.auto.AutoChooser;
+import frc.robot.Autonomous.routines.A_Depot_2_Cycle_Bump;
+import frc.robot.Autonomous.routines.A_Outpost_2_Cycle_Bump;
+import frc.robot.Autonomous.routines.ArminsPath;
+import frc.robot.Autonomous.routines.DepotSwiped;
+import frc.robot.Autonomous.routines.ErwinsPath;
+import frc.robot.Autonomous.routines.HangesPath;
+import frc.robot.Autonomous.routines.Swipe_Depot_Bump;
+import frc.robot.Autonomous.routines.Swipe_Depot_Wait;
+import frc.robot.Autonomous.routines.Swipe_Outpost;
+import frc.robot.Autonomous.routines.Swipe_Outpost_Bump;
+import frc.robot.Autonomous.routines.Swiped;
+import frc.robot.Autonomous.routines.Test;
 
 public class AutoRoutineSelector {
     public static final AutoRoutineSelector Instance = new AutoRoutineSelector();
+    // private final LinkedHashMap<String, Supplier<Command>> routes2 = new LinkedHashMap<>();
+    private final ArrayList<Supplier<Command>> routes = new ArrayList<>();
 
     private AutoChooser autoSelector = new AutoChooser();
-    private AutoChooser autoSelector2 = new AutoChooser();
-    private AutoChooser autoSelector3 = new AutoChooser();
-    private AutoChooser autoSelector4 = new AutoChooser();
-
+    // private AutoChooser autoSelector2 = new AutoChooser();
+    // private AutoChooser autoSelector3 = new AutoChooser();
+    // private AutoChooser autoSelector4 = new AutoChooser();
     private AutoRoutineSelector(){
+
         // autoSelector.addRoutine("TEST NK", () -> new NewPath().getRoutine());
         // autoSelector.addRoutine("Better_Outpost_2_Cycle_Outpost", () -> new Better_Outpost_2_Cycle_Outpost().getRoutine());
         // autoSelector.addRoutine("Decon_Depot_1_Cycle", () -> new Decon_Depot_1_Cycle().getRoutine());
@@ -42,9 +60,13 @@ public class AutoRoutineSelector {
         autoSelector.addRoutine("A_Outpost_2_Cycle_Bump", () -> new A_Outpost_2_Cycle_Bump().getRoutine()); //Fact checked 1000%  works
         autoSelector.addRoutine("Swiped", () -> new Swiped().getRoutine());
         autoSelector.addRoutine("DepotSwiped", () -> new DepotSwiped().getRoutine());
-        autoSelector2.addRoutine("ErwinsPath", () -> new ErwinsPath().getRoutine());
-        autoSelector3.addRoutine("HangesPath", () -> new HangesPath().getRoutine());
-        autoSelector4.addRoutine("ArminsPath", () -> new ArminsPath().getRoutine());
+        autoSelector.addRoutine("HangesPath", () -> new HangesPath().getRoutine());
+        autoSelector.addRoutine("ErwinsPath", () -> new ErwinsPath().getRoutine());
+        autoSelector.addRoutine("ArminsPath", () -> new ArminsPath().getRoutine());
+
+        routes.add(() -> new ErwinsPath().getRoutine().cmd());
+        routes.add(() -> new HangesPath().getRoutine().cmd());
+        routes.add(() -> new ArminsPath().getRoutine().cmd());
         // autoSelector.addRoutine("Outpost_2_Cycle_Bump_Mg", () -> new Outpost_2_Cycle_Bump_Mg().getRoutine());
 
         // autoSelector.addRoutine("NZ_Hoard_Depot_Bump", () -> new NZ_Hoard_Depot_Bump().getRoutine());
@@ -81,26 +103,24 @@ public class AutoRoutineSelector {
         // autoSelector.addRoutine("Half_Hoard_Cycle_Depot", () -> new Half_Hoard_Cycle_Depot().getRoutine());
         // autoSelector.addRoutine("Half_Hoard_Cycle_Outpost", () -> new Half_Hoard_Cycle_Outpost().getRoutine());
 
-        Tunables.publish("Auto selector goon", autoSelector);
-        Tunables.publish("Erwin", autoSelector2);
-        Tunables.publish("Hange", autoSelector3);
-        Tunables.publish("armin", autoSelector4);
+        Tunables.publish("Auto selector", autoSelector);
 
-        // Tunables.publish("gooner selector adam smaher on rebbeca", autoSelector2);
-        // Tunables.publish("gooner selector adam smaher on rebbeca3", autoSelector2);
-        // Tunables.publish("gooner selector adam smaher on rebbeca2", autoSelector2);
-        // Tunables.publish("GoingOut", autoSelector);
-        // Tunables.publish("NewBotTrench", autoSelector);
-        // Tunables.publish("RightIntake", autoSelector);
-        // Tunables.publish("RightShoot", autoSelector);
-        // Tunables.publish("StartTop1", autoSelector);
-        // Tunables.publish("GoingOut", autoSelector);
-        // Tunables.publish("NewBotTrench", autoSelector);
-        // Tunables.publish("RightIntake", autoSelector);
+        // Tunables.publish("Erwin", autoSelector2);
+        // Tunables.publish("Hange", autoSelector3);
+        // Tunables.publish("armin", autoSelector4);
     }
 
-    public Command getSelectedCommand(){
-        return autoSelector.selectedCommandScheduler();
+    public Command getSelectedCommand() {
+        if (routes.isEmpty())
+            return autoSelector.selectedCommandScheduler();
+
+        Command[] cmdList = new Command[routes.size()];
+        int i=0;
+        for (Supplier<Command> route : routes) {
+            cmdList[i] = Commands.deferredProxy(route);
+            i++;
+        }
+        return Commands.sequence(cmdList);
     }
 
     public AutoChooser getAutoChooser(){
