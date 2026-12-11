@@ -14,7 +14,6 @@ import com.ctre.phoenix6.SignalLogger;
 import choreo.auto.AutoFactory;
 import org.wpilib.units.Units;
 import org.wpilib.driverstation.internal.DriverStationBackend;
-import org.wpilib.simulation.RoboRioSim;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.system.RobotController;
 import org.wpilib.system.Timer;
@@ -35,7 +34,6 @@ import frc.robot.CatzSubsystems.CatzIntake.CatzIntakeDeploy.IntakeDeployConstant
 import frc.robot.CatzSubsystems.CatzLEDs.CatzLED;
 import frc.robot.CatzSubsystems.CatzShooter.CatzTurret.CatzTurret;
 import frc.robot.CatzSubsystems.CatzVision.Detection.DetectionConstants;
-import frc.robot.Utilities.CANBusManager;
 import frc.robot.Utilities.LimelightHelpers;
 import frc.robot.CatzSubsystems.CatzVision.Detection.Detection;
 import frc.robot.Utilities.Setpoint;
@@ -184,9 +182,9 @@ public class Robot extends LoggedRobot {
 
   @Override
   public void robotPeriodic() {
-    if (CatzConstants.hardwareMode == CatzConstants.RobotHardwareMode.REAL) {
-      CANBusManager.refreshAll(); //chat is this tuff or is this tuff
-    }
+    // if (CatzConstants.hardwareMode == CatzConstants.RobotHardwareMode.REAL) {
+    //   CANBusManager.refreshAll(); //damn it
+    // }
 
     VirtualSubsystem.periodicAll();
     CommandScheduler.getInstance().run();

@@ -30,6 +30,7 @@ import frc.robot.CatzSubsystems.CatzShooter.AimCalculations;
 import frc.robot.CatzSubsystems.CatzShooter.AimCalculations.HoardTargetType;
 import frc.robot.Robot;
 import frc.robot.Utilities.Alert;
+import frc.robot.Utilities.CANBusManager;
 import frc.robot.Utilities.HolonomicDriveController;
 import frc.robot.Utilities.SwerveSetpoint;
 import frc.robot.Utilities.SwerveSetpointGenerator;
@@ -146,7 +147,7 @@ public class CatzDrivetrain extends SubsystemBase {
     // if (allSignals.length > 0) {
     //   BaseStatusSignal.refreshAll(allSignals);
     // } //Replaced by CANBusManager.java
-
+    CANBusManager.refreshAll();
     for (CatzSwerveModule module : m_swerveModules) {
       module.periodic();
     }
